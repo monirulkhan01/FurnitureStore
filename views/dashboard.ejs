@@ -1,0 +1,19 @@
+<%- include('partials/header', { title: t('dashboard'), active: 'dashboard' }) %>
+<section class="page-heading">
+  <div><p class="eyebrow"><%= t('overview') %></p><h1><%= t('welcome') %>, <%= user.username %></h1><p class="muted"><%= t('greeting') %></p></div>
+  <div class="today-mark"><span class="today-icon">✳</span><span>FURNITURE<br>OPERATIONS</span></div>
+</section>
+<section class="stats-grid" aria-label="Store statistics">
+  <article class="stat stat-green"><span class="stat-label"><%= t('items') %></span><strong><%= stats.items %></strong><span class="stat-foot">CATALOGUE</span><span class="stat-icon">▤</span></article>
+  <article class="stat stat-peach"><span class="stat-label"><%= t('units') %></span><strong><%= stats.units %></strong><span class="stat-foot">AVAILABLE</span><span class="stat-icon">▥</span></article>
+  <article class="stat stat-blue"><span class="stat-label"><%= t('customersCount') %></span><strong><%= stats.customers %></strong><span class="stat-foot">RELATIONSHIPS</span><span class="stat-icon">♧</span></article>
+  <article class="stat stat-yellow"><span class="stat-label"><%= t('lowStock') %></span><strong><%= stats.lowStock %></strong><span class="stat-foot">NEEDS ATTENTION</span><span class="stat-icon">⌁</span></article>
+</section>
+<section class="content-section">
+  <div class="section-heading"><div><p class="eyebrow">INVENTORY ACTIVITY</p><h2><%= t('recentStock') %></h2></div><a class="text-link" href="/inventory"><%= t('inventory') %> <span>↗</span></a></div>
+  <div class="table-wrap"><table><thead><tr><th><%= t('product') %></th><th><%= t('change') %></th><th><%= t('note') %></th><th><%= t('date') %></th></tr></thead><tbody>
+  <% recent.forEach((entry) => { %><tr><td class="strong-cell"><%= entry.product %></td><td><span class="change-pill <%= entry.change > 0 ? 'positive' : 'negative' %>"><%= entry.change > 0 ? '+' : '' %><%= entry.change %></span></td><td><%= entry.note || '—' %></td><td><%= entry.created_at %></td></tr><% }) %>
+  <% if (!recent.length) { %><tr><td class="empty-state" colspan="4"><%= t('empty') %></td></tr><% } %>
+  </tbody></table></div>
+</section>
+<%- include('partials/footer') %>

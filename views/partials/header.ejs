@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="<%= lang %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <title><%= title %> · <%= t('brand') %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <% if (user) { %>
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-mark">F</span><span><%= t('brand') %><small><%= t('home') %></small></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="<%= active === 'dashboard' ? 'active' : '' %>" href="/"><%= t('dashboard') %></a>
+        <a class="<%= active === 'inventory' ? 'active' : '' %>" href="/inventory"><%= t('inventory') %></a>
+        <a class="<%= active === 'customers' ? 'active' : '' %>" href="/customers"><%= t('customers') %></a>
+        <a class="<%= active === 'documents' ? 'active' : '' %>" href="/documents"><%= t('documents') %></a>
+      </nav>
+      <div class="user-tools">
+        <a class="language-switch" href="?lang=<%= lang === 'bn' ? 'en' : 'bn' %>" aria-label="Switch language"><%= lang === 'bn' ? 'EN' : 'বাং' %></a>
+        <span class="user-badge"><span class="avatar"><%= user.username.slice(0, 1).toUpperCase() %></span><span><%= user.username %><small><%= user.role %></small></span></span>
+        <form action="/logout" method="post"><button class="icon-button" type="submit" title="<%= t('logout') %>" aria-label="<%= t('logout') %>">↗</button></form>
+      </div>
+    </header>
+    <main class="page-shell">
+      <% if (flash) { %><div class="notice"><span class="notice-dot"></span><%= t(flash) %></div><% } %>
+  <% } %>

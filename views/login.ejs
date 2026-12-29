@@ -1,0 +1,22 @@
+<%- include('partials/header', { title: t('loginTitle'), active: '' }) %>
+<section class="login-page">
+  <div class="login-art" aria-hidden="true"><div class="art-label">MADE FOR LIVING <span>01 / 04</span></div><div class="chair-shape"><i></i><b></b></div><div class="art-caption">Crafted comfort,<br>thoughtfully kept.</div></div>
+  <div class="login-panel">
+    <a class="brand login-brand" href="/login"><span class="brand-mark">F</span><span><%= t('brand') %><small><%= t('home') %></small></span></a>
+    <a class="login-language" href="?lang=<%= lang === 'bn' ? 'en' : 'bn' %>"><%= lang === 'bn' ? 'English' : 'বাংলা' %></a>
+    <div class="login-content">
+      <p class="eyebrow">FURNITURE STORE MANAGEMENT</p>
+      <h1><%= t('loginTitle') %></h1>
+      <p class="muted"><%= t('greeting') %></p>
+      <% if (error) { %><div class="form-error"><%= t('loginError') %></div><% } %>
+      <form class="stack-form" action="/login" method="post">
+        <label><%= t('username') %><input name="username" autocomplete="username" required autofocus></label>
+        <label><%= t('password') %><input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="button primary full-button" type="submit"><%= t('signIn') %><span>↗</span></button>
+      </form>
+      <p class="demo-hint"><span>i</span><%= t('demoHint') %></p>
+    </div>
+    <p class="login-foot">DHAKA · EST. 2024</p>
+  </div>
+</section>
+<%- include('partials/footer') %>
